@@ -1,84 +1,208 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#11131b"><title>My Story Studio — Free Edition</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11131b">
+<title>My Story Studio — Cinematic Edition V2</title>
 <style>
-:root{--bg:#10121a;--p:#1a1d28;--line:#353a49;--txt:#f5f3ee;--muted:#a9adba;--gold:#d9c397}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302d42,#10121a 55%);color:var(--txt);font:14px system-ui,sans-serif}.app{max-width:1150px;margin:auto;padding:15px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px}.brand{display:flex;gap:10px;align-items:center}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f0dfb9,#a78652);display:grid;place-items:center;color:#17151a;font:bold 22px Georgia}.brand h1{font:700 20px Georgia;margin:0}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}.tag{color:#c6e0b1;border:1px solid #58624d;border-radius:20px;padding:6px 9px;font-size:11px}.hero,.panel{border:1px solid var(--line);border-radius:17px;background:#1a1d28ed;padding:17px;margin-bottom:15px}.hero{background:linear-gradient(120deg,#292638,#1c202c 70%,#29283a)}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:bold}.hero h2{font:700 clamp(25px,5vw,36px) Georgia;margin:8px 0}.muted,.tip{color:var(--muted);font-size:12px;line-height:1.5}.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel h3{margin:0 0 5px;font-size:15px}.preview{position:relative;overflow:hidden;border-radius:13px;border:1px solid #41485a;background:#9eb8c8;aspect-ratio:9/16;max-height:560px;min-height:300px}.preview.landscape{aspect-ratio:16/9;min-height:210px}.preview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.label{position:absolute;top:9px;left:9px;background:#11131bd9;padding:6px 9px;border-radius:8px;font-size:10px;z-index:2}.field{margin:12px 0}.field label{display:block;font-size:11px;color:#ddd;margin-bottom:6px;font-weight:650}.field input[type=text],.field select{width:100%;background:#11141d;color:white;border:1px solid #3a4050;border-radius:9px;padding:10px}.field input[type=color]{width:100%;height:39px;background:#11141d;border:1px solid #3a4050;border-radius:9px;padding:3px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:750;font-size:12px;background:linear-gradient(135deg,#e7d3a9,#b99762);color:#18161b}.btn.secondary{background:#2a3040;border:1px solid #41495b;color:#eee}.btn:disabled{opacity:.5}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.wide{width:100%}.pill{border:1px solid #42495a;background:#151923;color:#ddd;border-radius:30px;padding:7px 10px;font-size:11px}.pill.active{border-color:#b99a66;color:var(--gold)}.status{font-size:11px;color:var(--gold);margin-top:8px;min-height:15px}.saved{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.saved button{border:1px solid #42495a;background:#151923;color:#eee;border-radius:8px;padding:7px 9px;font-size:11px}.tip{font-size:10px}.foot{text-align:center;color:#777d8c;font-size:10px;margin:20px 0}@media(max-width:760px){.layout{grid-template-columns:1fr}.app{padding:12px}.panel{padding:14px}.hero{padding:17px}}
+:root{--bg:#10121a;--panel:#1a1d28;--line:#343a49;--txt:#f6f2eb;--muted:#aeb3c0;--gold:#d8c095;--gold2:#ad8b58;--green:#b9d8ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#353044,#10121a 58%);color:var(--txt);font:14px system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:13px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}.brand{display:flex;align-items:center;gap:10px}.mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#f1e1bd,#a98550);color:#17151a;display:grid;place-items:center;font: bold 23px Georgia}.brand h1{font:700 20px Georgia;margin:0}.brand small{font-size:9px;letter-spacing:1.5px;color:var(--muted)}.tag{border:1px solid #59624f;color:var(--green);border-radius:22px;padding:7px 9px;font-size:10px;white-space:nowrap}
+.hero,.panel{border:1px solid var(--line);border-radius:16px;background:#1a1d28ed;padding:14px;margin-bottom:12px}.hero{background:linear-gradient(120deg,#2b2839,#1c202c 68%,#29283a)}.eyebrow{color:var(--gold);font-size:9px;letter-spacing:2px;font-weight:800}.hero h2{font:700 clamp(24px,5vw,34px) Georgia;margin:7px 0}.muted{color:var(--muted);font-size:11px;line-height:1.5}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tab,.pill{border:1px solid #42495a;background:#151923;color:#ddd;border-radius:24px;padding:8px 12px;font-size:11px;white-space:nowrap}.tab.active,.pill.active{border-color:var(--gold2);color:var(--gold);background:#292538}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px;align-items:start}.preview{position:relative;aspect-ratio:9/16;max-height:650px;min-height:320px;border-radius:13px;overflow:hidden;border:1px solid #485064;background:#91a8b8;touch-action:none}.preview.landscape{aspect-ratio:16/9;min-height:220px;max-height:520px}.preview canvas{width:100%;height:100%;display:block}.overlay{position:absolute;z-index:2;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;pointer-events:none}.chip{background:#10131bdc;border:1px solid #ffffff25;border-radius:8px;padding:6px 8px;font-size:10px}.preview-bottom{position:absolute;bottom:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}.preview-bottom .chip{font-size:9px}
+h3{margin:0 0 5px;font-size:14px}.field{margin:10px 0}.field label{display:block;font-size:10px;color:#d9dbe2;margin-bottom:5px;font-weight:700}.field input[type=text],.field input[type=number],.field select,.field textarea{width:100%;background:#11141d;color:#fff;border:1px solid #3b4252;border-radius:9px;padding:9px}.field textarea{min-height:82px;resize:vertical}.field input[type=color]{width:100%;height:37px;background:#11141d;border:1px solid #3b4252;border-radius:9px;padding:3px}.field input[type=range]{width:100%;accent-color:#c9ac78}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:750;font-size:11px;background:linear-gradient(135deg,#ead9b5,#b28f5d);color:#17151a}.btn.secondary{background:#2a3040;border:1px solid #41495b;color:#eee}.btn.ghost{background:#151923;border:1px solid #41495b;color:#ddd}.btn:disabled{opacity:.45}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.wide{width:100%}.status{font-size:10px;color:var(--gold);min-height:15px;margin-top:7px}.section{display:none}.section.active{display:block}.smallnote{font-size:9px;color:#969cac;line-height:1.45}.saved,.shotlist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.saved button,.shot{background:#151923;border:1px solid #42495a;color:#eee;border-radius:8px;padding:7px 9px;font-size:10px}.shot{display:flex;align-items:center;gap:6px}.shot button{border:0;background:transparent;color:#e6c99b}.meter{height:6px;border-radius:8px;background:#303646;overflow:hidden}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b08d59,#e8d6b1)}
+@media(max-width:760px){.main{grid-template-columns:1fr}.app{padding:10px}.panel{padding:12px}.preview{max-height:580px}.hero{padding:14px}}
 </style>
 </head>
-<body><main class="app">
-<header class="top"><div class="brand"><div class="mark">S</div><div><h1>My Story Studio</h1><small>FREE EDITION · CHARACTER LAB</small></div></div><span class="tag">● No paid APIs</span></header>
-<section class="hero"><div class="eyebrow">YOUR PERSONAL ANIMATION WORKSPACE</div><h2>Build a character. Create a world.</h2><p class="muted">Design classic blocky and polished cartoon-inspired avatars, preview them in 3D, save presets on this device, and record a short animation test.</p></section>
-<div class="layout"><section>
-<div class="panel"><h3>Live 3D character preview</h3><p class="muted">Drag to rotate · Pinch/scroll to zoom · Changes appear live.</p><div id="preview" class="preview"><span class="label" id="ratioLabel">9:16 · Portrait</span></div>
-<div class="actions"><button class="btn secondary" id="idle">Idle</button><button class="btn secondary" id="walk">Walk</button><button class="btn secondary" id="dance">Dance</button><button class="btn secondary" id="reset">Reset view</button></div>
-<div class="actions"><button class="btn wide" id="record">● Record 8-second preview</button><button class="btn secondary wide" id="stop" disabled>Stop recording</button></div><div class="tip">Video recording uses WebM where supported. Keep this browser tab open while recording.</div><div class="status" id="recordStatus"></div></div>
-<div class="panel"><h3>Saved characters</h3><p class="muted">Presets are saved in this browser on this phone. Export JSON for backup.</p><div class="actions"><button class="btn" id="save">Save character</button><button class="btn secondary" id="export">Export JSON</button><button class="btn secondary" id="import">Import JSON</button><input id="file" type="file" accept="application/json" hidden></div><div id="saved" class="saved"></div><div id="saveStatus" class="status"></div></div>
-</section><section>
-<div class="panel"><h3>Character identity</h3><div class="field"><label>Character name</label><input id="name" type="text" value="Mika" maxlength="28"></div><div class="field"><label>Character style</label><div><button class="pill active" data-style="blocky">Classic blocky</button> <button class="pill" data-style="polished">Polished cartoon</button></div></div><div class="field"><label>Body proportions</label><select id="bodyType"><option value="classic">Classic block proportions</option><option value="soft">Softer rounded proportions</option><option value="mini">Mini / chibi proportions</option></select></div></div>
-<div class="panel"><h3>Appearance</h3><div class="controls">
-<div class="field"><label>Skin tone</label><input id="skin" type="color" value="#e8b58e"></div><div class="field"><label>Hair color</label><input id="hair" type="color" value="#8c55b8"></div>
-<div class="field"><label>Top / jacket</label><input id="shirt" type="color" value="#35a8a0"></div><div class="field"><label>Bottoms</label><input id="pants" type="color" value="#343b73"></div>
-<div class="field"><label>Shoes</label><input id="shoes" type="color" value="#f1eee8"></div><div class="field"><label>Eye color</label><input id="eyes" type="color" value="#292638"></div></div>
-<div class="field"><label>Hair style</label><select id="hairStyle"><option value="long">Long hair</option><option value="bob">Bob cut</option><option value="bun">High bun</option><option value="spiky">Spiky</option><option value="none">No hair</option></select></div>
-<div class="field"><label>Expression</label><select id="expression"><option value="happy">Happy</option><option value="neutral">Neutral</option><option value="surprised">Surprised</option><option value="wink">Wink</option></select></div>
-<div class="field"><label>Accessory</label><select id="accessory"><option value="none">None</option><option value="bow">Hair bow</option><option value="cap">Cap</option><option value="glasses">Glasses</option></select></div></div>
-<div class="panel"><h3>Video format</h3><p class="muted">Portrait is default for Shorts and TikTok. Landscape is useful for YouTube.</p><button class="pill active" data-ratio="portrait">9:16 · Portrait</button> <button class="pill" data-ratio="landscape">16:9 · Landscape</button></div>
-<div class="panel"><h3>V1 features</h3><p class="muted">✓ Live 3D character customization<br>✓ Classic and polished proportions<br>✓ Saved character presets<br>✓ Idle, walk and dance motion tests<br>✓ Browser video recording<br><br>Next: scene builder, multiple characters, environments, dialogue tracks and story timeline.</p></div>
-</section></div><p class="foot">MY STORY STUDIO · FREE EDITION · CHARACTER LAB V1</p></main>
+<body>
+<main class="app">
+<header><div class="brand"><div class="mark">S</div><div><h1>My Story Studio</h1><small>CINEMATIC EDITION · V2</small></div></div><span class="tag">● FREE WORKFLOW</span></header>
+<section class="hero"><div class="eyebrow">YOUR PERSONAL 3D FILMMAKING WORKSPACE</div><h2>Make a world. Direct a story.</h2><p class="muted">Build original 3D scenes, style your character, direct the camera and lighting, arrange story shots, then record a preview. Choose blocky game-inspired or cinematic cartoon styling.</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="world">World</button><button class="tab" data-tab="character">Character</button><button class="tab" data-tab="camera">Camera & Light</button><button class="tab" data-tab="story">Story & Shots</button><button class="tab" data-tab="export">Save & Export</button>
+</nav>
+<div class="main">
+<section>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h3>Live cinematic preview</h3><p class="muted">Drag to orbit · pinch or use zoom · tap controls below</p></div><span class="chip" id="styleChip">BLOCKY 3D</span></div>
+<div id="preview" class="preview"><div class="overlay"><span class="chip" id="ratioLabel">9:16 · SHORTS</span><span class="chip" id="sceneLabel">SUNSET TOWN</span></div><div class="preview-bottom"><span class="chip" id="motionLabel">IDLE</span><span class="chip">LIVE 3D</span></div></div>
+<div class="actions"><button class="btn secondary" data-motion="idle">Idle</button><button class="btn secondary" data-motion="walk">Walk</button><button class="btn secondary" data-motion="run">Run</button><button class="btn secondary" data-motion="dance">Dance</button><button class="btn secondary" data-motion="talk">Talk</button></div>
+<div class="actions"><button class="btn wide" id="recordBtn">● Record 12-second preview</button><button class="btn secondary" id="stopBtn" disabled>Stop</button></div>
+<div class="meter" style="margin-top:8px"><span id="progress"></span></div><div class="status" id="recordStatus">Preview recording depends on Android browser support. Keep this page open.</div>
+</div>
+<div class="panel"><h3>Quick production controls</h3><div class="grid2"><button class="btn secondary" id="resetCamera">Reset camera</button><button class="btn secondary" id="rebuild">Refresh scene</button><button class="btn ghost" data-ratio="portrait">Vertical 9:16</button><button class="btn ghost" data-ratio="landscape">Horizontal 16:9</button></div></div>
+</section>
+<section>
+<div class="panel section active" id="tab-world">
+<h3>01 · World Creator</h3><p class="muted">Choose a location and time of day. The scene is generated locally in your browser.</p>
+<div class="field"><label>ENVIRONMENT</label><select id="environment"><option value="town">Sunset town</option><option value="school">School courtyard</option><option value="bedroom">Cozy bedroom</option><option value="park">Green park</option><option value="studio">Clean studio</option><option value="street">City street at night</option></select></div>
+<div class="field"><label>TIME & ATMOSPHERE</label><select id="timeOfDay"><option value="sunset">Golden sunset</option><option value="day">Bright daytime</option><option value="night">Blue night</option><option value="dawn">Soft sunrise</option></select></div>
+<div class="field"><label>WEATHER</label><select id="weather"><option value="clear">Clear</option><option value="mist">Soft mist</option><option value="rain">Rain mood (visual atmosphere)</option></select></div>
+<div class="field"><label>WORLD SCALE</label><input id="worldScale" type="range" min="0.8" max="1.5" step=".1" value="1"><div class="smallnote">Adjusts the size of the set around your character.</div></div>
+<div class="actions"><button class="btn" id="buildWorld">Build this world</button><button class="btn secondary" id="randomWorld">Surprise me</button></div>
+</div>
+<div class="panel section" id="tab-character">
+<h3>02 · Character Studio</h3><p class="muted">Customize your lead character. Your choices update the preview immediately.</p>
+<div class="field"><label>CHARACTER NAME</label><input id="charName" type="text" maxlength="28" value="Mika"></div>
+<div class="field"><label>VISUAL STYLE</label><div class="actions"><button class="pill active" data-style="blocky">Blocky game style</button><button class="pill" data-style="cinematic">Cinematic cartoon</button></div></div>
+<div class="field"><label>BODY SHAPE</label><select id="bodyType"><option value="classic">Classic proportions</option><option value="soft">Soft proportions</option><option value="mini">Mini / chibi</option></select></div>
+<div class="grid2"><div class="field"><label>SKIN</label><input id="skin" type="color" value="#e8b58e"></div><div class="field"><label>HAIR</label><input id="hair" type="color" value="#7045a1"></div><div class="field"><label>OUTFIT TOP</label><input id="shirt" type="color" value="#35a8a0"></div><div class="field"><label>OUTFIT BOTTOM</label><input id="pants" type="color" value="#343b73"></div><div class="field"><label>SHOES</label><input id="shoes" type="color" value="#f1eee8"></div><div class="field"><label>EYES</label><input id="eyes" type="color" value="#292638"></div></div>
+<div class="field"><label>HAIRSTYLE</label><select id="hairStyle"><option value="long">Long</option><option value="bob">Bob</option><option value="bun">Bun</option><option value="spiky">Spiky</option><option value="none">No hair</option></select></div>
+<div class="field"><label>EXPRESSION</label><select id="expression"><option value="happy">Happy</option><option value="neutral">Neutral</option><option value="surprised">Surprised</option><option value="wink">Wink</option></select></div>
+<div class="field"><label>ACCESSORY</label><select id="accessory"><option value="none">None</option><option value="bow">Bow</option><option value="cap">Cap</option><option value="glasses">Glasses</option></select></div>
+<div class="actions"><button class="btn" id="saveCharacter">Save character preset</button></div><div class="saved" id="characterPresets"></div>
+</div>
+<div class="panel section" id="tab-camera">
+<h3>03 · Camera & Lighting</h3><p class="muted">Direct your shot. Lighting and camera presets change the mood of your scene.</p>
+<div class="field"><label>CAMERA SHOT</label><select id="cameraShot"><option value="medium">Medium shot</option><option value="close">Close-up</option><option value="wide">Wide establishing shot</option><option value="low">Low-angle hero shot</option><option value="high">High-angle shot</option><option value="over">Over-the-shoulder feel</option></select></div>
+<div class="field"><label>CAMERA MOVEMENT</label><select id="cameraMove"><option value="still">Still camera</option><option value="orbit">Slow orbit</option><option value="push">Slow push-in</option><option value="float">Gentle floating camera</option></select></div>
+<div class="field"><label>LIGHTING MOOD</label><select id="lighting"><option value="cinema">Cinematic soft key + fill</option><option value="warm">Warm golden-hour glow</option><option value="cool">Cool dramatic blue</option><option value="bright">Bright soft studio</option><option value="dramatic">Dramatic side lighting</option></select></div>
+<div class="field"><label>LIGHT INTENSITY · <span id="lightValue">100%</span></label><input id="lightIntensity" type="range" min="50" max="150" step="5" value="100"></div>
+<div class="field"><label>DEPTH OF FOG · <span id="fogValue">Low</span></label><input id="fogAmount" type="range" min="0" max="100" step="5" value="25"></div>
+<div class="field"><label>CAMERA ZOOM</label><input id="zoom" type="range" min="5" max="16" step=".5" value="8"></div>
+<div class="actions"><button class="btn" id="applyCamera">Apply camera & light</button></div>
+</div>
+<div class="panel section" id="tab-story">
+<h3>04 · Story & Shot Planner</h3><p class="muted">Write your story, then add shot cards to plan the sequence. This is a scene planner, not automatic AI script-to-video.</p>
+<div class="field"><label>STORY TITLE</label><input id="storyTitle" type="text" value="A Very Unexpected Day"></div>
+<div class="field"><label>YOUR SCRIPT / DIALOGUE</label><textarea id="script" placeholder="Mika walks into the town square. She looks around and says..."></textarea></div>
+<div class="field"><label>SHOT NOTE</label><input id="shotNote" type="text" placeholder="Example: Mika discovers a mysterious box"></div>
+<div class="actions"><button class="btn" id="addShot">+ Add current shot</button><button class="btn secondary" id="playShots">Preview shot sequence</button></div>
+<div class="shotlist" id="shots"></div><div class="status" id="shotStatus"></div>
+<div class="field"><label>VOICE RECORDING</label><p class="smallnote">Record a line on your phone. It downloads as an audio file where supported; add it to your video editor during final editing.</p><button class="btn secondary wide" id="voiceRecord">● Start voice recording</button><button class="btn secondary wide" id="voiceStop" disabled>Stop voice recording</button><div class="status" id="voiceStatus"></div></div>
+</div>
+<div class="panel section" id="tab-export">
+<h3>05 · Save & Export</h3><p class="muted">Save a project file on this phone or export a short visual preview.</p>
+<div class="actions"><button class="btn wide" id="saveProject">Save project on this device</button><button class="btn secondary wide" id="exportProject">Export project JSON</button><button class="btn secondary wide" id="importProject">Import project JSON</button><input id="projectFile" type="file" accept="application/json" hidden></div>
+<div class="actions"><button class="btn secondary wide" id="exportShot">Record 12-second scene preview</button></div>
+<div class="status" id="projectStatus"></div>
+<p class="smallnote">Video preview exports as WebM when supported by your Android browser. This version does not render full AI-generated footage or automatically combine recorded voice with the 3D scene. No project data is uploaded to a server.</p>
+</div>
+</section>
+</div>
+<p class="smallnote" style="text-align:center;margin:14px">MY STORY STUDIO · CINEMATIC EDITION V2 · Built for local browser use</p>
+</main>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const defaults={name:'Mika',style:'blocky',bodyType:'classic',skin:'#e8b58e',hair:'#8c55b8',shirt:'#35a8a0',pants:'#343b73',shoes:'#f1eee8',eyes:'#292638',hairStyle:'long',expression:'happy',accessory:'none'};
-let v={...defaults},style='blocky',ratio='portrait',motion='idle',scene,camera,renderer,clock,avatar,parts={},recorder,chunks=[],timer,theta=.48,phi=1.17,distance=8.2;
-const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.78});
-function add(g,m,p,x=0,y=0,z=0){let o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
-function box(p,w,h,d,m,x,y,z,round=false){return add(new THREE.BoxGeometry(w,h,d),m,p,x,y,z)}
-function grp(p,x=0,y=0,z=0){let g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g}
-function build(){
- if(avatar)scene.remove(avatar);parts={};let root=grp(scene);avatar=root;
- let soft=style==='polished',mini=v.bodyType==='mini',skin=mat(v.skin),hair=mat(v.hair),shirt=mat(v.shirt),pants=mat(v.pants),shoes=mat(v.shoes),eye=mat(v.eyes),dark=mat('#29232c');
- let hs=mini?.92:soft?.78:.82,bw=mini?.72:v.bodyType==='soft'?.78:.72,bh=mini?.72:1.05,leg=mini?.55:.72;
- box(root,bw,bh,.42,shirt,0,1.45,0,soft);box(root,.22,.18,.22,skin,0,2.02,0);
- let hp=grp(root,0,2.52,0);parts.head=hp;box(hp,hs,hs,hs*.88,skin,0,0,0,soft);
- add(new THREE.SphereGeometry(.105,12,10),skin,hp,-hs*.52,0,0);add(new THREE.SphereGeometry(.105,12,10),skin,hp,hs*.52,0,0);
- let fz=hs*.445,ex=.19,ey=.1;add(new THREE.SphereGeometry(.055,12,10),eye,hp,-ex,ey,fz);add(new THREE.SphereGeometry(.055,12,10),eye,hp,ex,ey,fz);
- add(new THREE.SphereGeometry(.018,8,8),mat('#fff'),hp,-ex+.018,ey+.02,fz+.043);add(new THREE.SphereGeometry(.018,8,8),mat('#fff'),hp,ex+.018,ey+.02,fz+.043);
- let mouth=box(hp,.19,.035,.025,dark,0,-.16,fz+.012);if(v.expression==='happy')mouth.scale.y=1.9;if(v.expression==='surprised')mouth.scale.set(.65,3.4,1);if(v.expression==='neutral')mouth.scale.y=.7;
- if(v.hairStyle!=='none'){
-  if(v.hairStyle==='spiky'){box(hp,hs*.98,.19,hs*.95,hair,0,hs*.49,0);for(let i=0;i<5;i++){let s=add(new THREE.ConeGeometry(.13,.32,5),hair,hp,(i-2)*.16,hs*.66,0);s.rotation.z=(i-2)*-.18;}}
-  else{let cap=add(new THREE.SphereGeometry(hs*.55,16,12,0,Math.PI*2,0,Math.PI*.53),hair,hp,0,hs*.2,0);cap.scale.y=.78;
-   if(v.hairStyle==='long'){box(hp,hs*.25,hs, .23,hair,-hs*.43,-.12,-.02,soft);box(hp,hs*.25,hs,.23,hair,hs*.43,-.12,-.02,soft);box(hp,hs*1.02,.18,.2,hair,0,hs*.42,.18);}
-   if(v.hairStyle==='bob'){box(hp,hs*1.12,.48,.26,hair,0,-.23,-.02,soft);box(hp,hs*1.05,.16,.2,hair,0,hs*.42,.14);}
-   if(v.hairStyle==='bun')add(new THREE.SphereGeometry(.22,14,12),hair,hp,0,hs*.67,-.02);
-  }
+const defaults={name:'Mika',style:'blocky',bodyType:'classic',skin:'#e8b58e',hair:'#7045a1',shirt:'#35a8a0',pants:'#343b73',shoes:'#f1eee8',eyes:'#292638',hairStyle:'long',expression:'happy',accessory:'none'};
+let v={...defaults},motion='idle',env='town',ratio='portrait',scene,camera,renderer,clock,avatar,parts={},world=[],lights={},recorder=null,recChunks=[],recordTimer=null,voiceRecorder=null,voiceChunks=[],theta=.48,phi=1.18,distance=8,shots=[],cameraMove='still',projectName='A Very Unexpected Day';
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+function add(geo,m,p,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);p.add(o);return o}
+function box(p,w,h,d,m,x,y,z){return add(new THREE.BoxGeometry(w,h,d),m,p,x,y,z)}
+function group(p,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g}
+function clearWorld(){for(const o of world){scene.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose()})}world=[]}
+function addWorld(o){scene.add(o);world.push(o);return o}
+function building(x,z,w,h,d,color,roof='#5a4050'){const g=group(scene,x,0,z);box(g,w,h,d,mat(color),0,h/2,0);box(g,w*1.12,.22,d*1.12,mat(roof),0,h+.1,0);for(let yy=.6;yy<h-.2;yy+=.9){for(let xx=-w/2+.35;xx<w/2-.1;xx+=.8){box(g,.28,.38,.035,mat('#b9d8e0'),xx,yy,d/2+.025)}}addWorld(g)}
+function tree(x,z,s=1){const g=group(scene,x,0,z);box(g,.22,1*s,.22,mat('#6c4a35'),0,.5*s,0);add(new THREE.ConeGeometry(.8*s,1.5*s,7),mat('#426a58'),g,0,1.65*s,0);addWorld(g)}
+function bench(x,z){const g=group(scene,x,0,z);box(g,1,.12,.35,mat('#8a6246'),0,.55,0);box(g,1,.45,.1,mat('#8a6246'),0,.82,-.12);for(const x1 of [-.38,.38])box(g,.09,.5,.09,mat('#49414a'),x1,.28,0);addWorld(g)}
+function makeWorld(){
+ clearWorld();const scale=+$('worldScale').value||1;const floorColors={town:'#9b8b82',school:'#a4a9a0',bedroom:'#7e6e75',park:'#63876a',studio:'#9aa6b2',street:'#444653'};
+ const floor=add(new THREE.PlaneGeometry(70,70),mat(floorColors[env]||'#9b8b82'));floor.rotation.x=-Math.PI/2;floor.position.y=-.06;addWorld(floor);
+ const road=box(scene,5,0.025,48,mat(env==='street'?'#343641':'#77736e'),0,-.035,-3);addWorld(road);
+ if(env==='town'){building(-5,-5,3,4,3,'#d4a27c','#754c58');building(5,-6,3.3,5,3,'#8eaaa5','#554b63');building(-5,5,3.4,3.3,3,'#d8c59d','#6d5360');building(5,5,3.2,4.2,3,'#a7a0c1','#514b67');for(let x=-8;x<=8;x+=4)tree(x,0,.8)}
+ if(env==='school'){building(-5,-5,7,4.3,2.8,'#d5c6a5','#8d5949');for(let x=-5;x<=5;x+=2)tree(x,4,.8);for(let x=-3;x<=3;x+=2)bench(x,1)}
+ if(env==='park'){for(let x=-8;x<=8;x+=3)for(let z=-7;z<=7;z+=4)tree(x,z,.8+Math.random()*.25);bench(-2,1);bench(2,1)}
+ if(env==='bedroom'){box(scene,8,.18,8,mat('#8e6b5d'),0,.03,-1);addWorld(scene.children[scene.children.length-1]);box(scene,3,1.2,.3,mat('#9c7180'),0,.75,-4);box(scene,2.8,.18,2.2,mat('#d5c7b7'),0,.2,-2.8);box(scene,1.3,1.8,.15,mat('#8e6c54'),-3,1,-4);box(scene,.12,2,.12,mat('#d9bd7d'),3,1,-4)}
+ if(env==='studio'){for(let x=-6;x<=6;x+=3){box(scene,.12,4,.12,mat('#c4cbd0'),x,2,-5);box(scene,2.7,.1,.12,mat('#d7dce0'),x,3.8,-5)}}
+ if(env==='street'){for(let x of [-7,7])for(let z of [-6,0,6])building(x,z,2.7,5+Math.random()*2,2.5,'#565a6a','#303341');for(let x=-6;x<=6;x+=2)box(scene,.12,.03,.8,mat('#e8d7a0'),x,.01,0)}
+ // distant skyline silhouettes
+ const sky=env==='street'?'#30394d':'#819aaa';scene.background=new THREE.Color(sky);
+ const weather=$('weather').value;if(weather==='mist'){scene.fog=new THREE.Fog(sky,5,22)}else if(weather==='rain'){scene.fog=new THREE.Fog(sky,9,35)}else scene.fog=new THREE.Fog(sky,18,55);
+ $('sceneLabel').textContent=env.toUpperCase();
+}
+function buildAvatar(){
+ if(avatar){scene.remove(avatar);avatar.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+ parts={};const root=group(scene);avatar=root;
+ const soft=v.style==='cinematic',mini=v.bodyType==='mini',skin=mat(v.skin),hair=mat(v.hair),shirt=mat(v.shirt),pants=mat(v.pants),shoe=mat(v.shoes),eye=mat(v.eyes),dark=mat('#30252a');
+ const bw=mini?.8:.72,bh=mini?.78:1.05,hs=mini?1:.86,leg=mini?.52:.76;
+ const limbGeo=soft?new THREE.CapsuleGeometry(.13,.48,4,8):new THREE.BoxGeometry(.25,.72,.27);
+ box(root,bw,bh,.43,shirt,0,1.45,0);box(root,.2,.18,.2,skin,0,2.02,0);
+ const head=group(root,0,2.55,0);parts.head=head;
+ if(soft){add(new THREE.SphereGeometry(hs*.52,20,16),skin,head,0,0,0)}else box(head,hs,hs,hs*.9,skin,0,0,0);
+ add(new THREE.SphereGeometry(.09,12,10),skin,head,-hs*.53,0,0);add(new THREE.SphereGeometry(.09,12,10),skin,head,hs*.53,0,0);
+ const fz=hs*.45,eyeY=.1;
+ for(const x of [-.19,.19]){add(new THREE.SphereGeometry(.055,12,10),eye,head,x,eyeY,fz);add(new THREE.SphereGeometry(.018,8,8),mat('#fff'),head,x+.018,eyeY+.02,fz+.04)}
+ const mouth=box(head,.19,.035,.025,dark,0,-.17,fz+.02);if(v.expression==='happy')mouth.scale.y=2;if(v.expression==='surprised')mouth.scale.set(.65,3,1);if(v.expression==='neutral')mouth.scale.y=.65;
+ if(v.expression==='wink')head.children.find((o,i)=>i>0&&o.geometry?.type==='SphereGeometry')?.scale.set(.01,.01,.01);
+ if(v.hairStyle!=='none'){add(new THREE.SphereGeometry(hs*.55,16,12,0,Math.PI*2,0,Math.PI*.53),hair,head,0,hs*.2,0);
+  if(v.hairStyle==='long'){box(head,.22,hs,.23,hair,-hs*.43,-.1,-.02);box(head,.22,hs,.23,hair,hs*.43,-.1,-.02);box(head,hs,.16,.2,hair,0,hs*.43,.15)}
+  if(v.hairStyle==='bob'){box(head,hs*1.12,.45,.25,hair,0,-.24,-.02);box(head,hs,.15,.2,hair,0,hs*.43,.15)}
+  if(v.hairStyle==='bun')add(new THREE.SphereGeometry(.22,14,12),hair,head,0,hs*.68,0);
+  if(v.hairStyle==='spiky')for(let i=0;i<5;i++){const c=add(new THREE.ConeGeometry(.13,.34,5),hair,head,(i-2)*.16,hs*.58,0);c.rotation.z=(i-2)*-.18}
  }
- if(v.accessory==='bow'){let pink=mat('#e58aa9');let a=add(new THREE.SphereGeometry(.13,10,8),pink,hp,-.28,hs*.48,.13);a.scale.set(1,.65,.35);let b=add(new THREE.SphereGeometry(.13,10,8),pink,hp,-.08,hs*.48,.13);b.scale.set(1,.65,.35);}
- if(v.accessory==='cap'){let gold=mat('#e6c36e');add(new THREE.CylinderGeometry(.36,.36,.12,16),gold,hp,0,hs*.48,0);box(hp,.48,.035,.25,gold,0,hs*.43,.29);}
- if(v.accessory==='glasses'){let gm=mat('#27252d');add(new THREE.TorusGeometry(.115,.025,6,16),gm,hp,-.18,.08,fz+.02);add(new THREE.TorusGeometry(.115,.025,6,16),gm,hp,.18,.08,fz+.02);box(hp,.12,.025,.025,gm,0,.08,fz+.02);}
- for(let s of [-1,1]){let arm=grp(root,s*(bw/2+.09),1.78,0);parts[s<0?'la':'ra']=arm;box(arm,.25,.72,.27,shirt,0,-.36,0,soft);add(new THREE.SphereGeometry(.14,12,10),skin,arm,0,-.76,0);
- let lp=grp(root,s*.2,.98,0);parts[s<0?'ll':'rl']=lp;box(lp,.29,leg,.32,pants,0,-leg/2,0,soft);box(lp,.34,.19,.48,shoes,0,-leg-.05,.07,soft);}
+ if(v.accessory==='bow'){const b=mat('#e58aa9');add(new THREE.SphereGeometry(.12,10,8),b,head,-.25,.45,.14);add(new THREE.SphereGeometry(.12,10,8),b,head,-.06,.45,.14)}
+ if(v.accessory==='cap'){add(new THREE.CylinderGeometry(.36,.36,.12,16),mat('#e6c36e'),head,0,.48,0);box(head,.5,.035,.25,mat('#e6c36e'),0,.43,.28)}
+ if(v.accessory==='glasses'){const gm=mat('#24232b');for(const x of [-.19,.19])add(new THREE.TorusGeometry(.11,.022,6,16),gm,head,x,.1,fz+.02);box(head,.12,.025,.025,gm,0,.1,fz+.02)}
+ for(const s of [-1,1]){const arm=group(root,s*(bw/2+.09),1.78,0);parts[s<0?'la':'ra']=arm;if(soft){add(new THREE.CapsuleGeometry(.12,.48,4,8),shirt,arm,0,-.34,0)}else box(arm,.25,.72,.27,shirt,0,-.36,0);add(new THREE.SphereGeometry(.14,12,10),skin,arm,0,-.76,0);
+ const lp=group(root,s*.2,.98,0);parts[s<0?'ll':'rl']=lp;box(lp,.29,leg,.32,pants,0,-leg/2,0);box(lp,.34,.19,.48,shoe,0,-leg-.05,.07)}
  root.position.y=.05;
 }
-function cameraUpdate(){camera.position.set(distance*Math.sin(phi)*Math.sin(theta),distance*Math.cos(phi),distance*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.5,0)}
-function resize(){if(!renderer)return;let r=$('preview').getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
-function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();if(avatar){let sw=motion==='walk'?Math.sin(t*8)*.65:motion==='dance'?Math.sin(t*6)*.85:0;parts.ll.rotation.x=sw;parts.rl.rotation.x=-sw;parts.la.rotation.x=-sw*.8+(motion==='dance'?-1.2:0);parts.ra.rotation.x=sw*.8+(motion==='dance'?-1.2:0);avatar.position.y=.05+(motion==='dance'?Math.abs(Math.sin(t*6))*.13:motion==='idle'?Math.sin(t*2)*.025:0);parts.head.rotation.y=Math.sin(t*1.2)*.06;}renderer.render(scene,camera)}
-function init(){scene=new THREE.Scene();scene.background=new THREE.Color('#a9c4d4');scene.fog=new THREE.Fog('#a9c4d4',12,26);camera=new THREE.PerspectiveCamera(34,1,.1,100);renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;$('preview').appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight('#fff','#617080',2));let key=new THREE.DirectionalLight('#fff1d7',2.5);key.position.set(4,7,5);scene.add(key);let fill=new THREE.DirectionalLight('#d8e5ff',1);fill.position.set(-4,3,-4);scene.add(fill);let floor=add(new THREE.PlaneGeometry(40,40),mat('#829c91'),scene,0,-.08,0);floor.rotation.x=-Math.PI/2;let grid=new THREE.GridHelper(20,20,'#d5e1d4','#91a99f');grid.position.y=-.065;scene.add(grid);add(new THREE.CylinderGeometry(1.7,1.85,.16,48),mat('#d9c7a3'),scene,0,.02,0);add(new THREE.BoxGeometry(1.3,1.3,1.3),mat('#e7b98f'),scene,-2,.65,-1.7);add(new THREE.BoxGeometry(1.1,2,1.1),mat('#8eb8b2'),scene,2,1,-2.2);clock=new THREE.Clock();cameraUpdate();resize();new ResizeObserver(resize).observe($('preview'));let el=renderer.domElement,drag=false,lx=0,ly=0;el.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lx)*.008;phi=Math.max(.25,Math.min(1.45,phi+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY;cameraUpdate()});el.addEventListener('pointerup',()=>drag=false);el.addEventListener('wheel',e=>{distance=Math.max(4,Math.min(13,distance+e.deltaY*.008));cameraUpdate()},{passive:true});animate()}
-function read(){v.name=$('name').value.trim()||'Untitled';['bodyType','skin','hair','shirt','pants','shoes','eyes','hairStyle','expression','accessory'].forEach(k=>v[k]=$(k).value);v.style=style;build()}
-function apply(x){v={...defaults,...x};style=v.style;$('name').value=v.name;['bodyType','skin','hair','shirt','pants','shoes','eyes','hairStyle','expression','accessory'].forEach(k=>$(k).value=v[k]);document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('active',b.dataset.style===style));build()}
-function saved(){try{return JSON.parse(localStorage.getItem('mss_characters')||'[]')}catch{return []}}
-function renderSaved(){let box=$('saved');box.innerHTML='';saved().forEach((x,i)=>{let b=document.createElement('button');b.textContent=x.name;b.onclick=()=>apply(x);let d=document.createElement('button');d.textContent='×';d.onclick=()=>{let a=saved();a.splice(i,1);localStorage.setItem('mss_characters',JSON.stringify(a));renderSaved()};box.append(b,d)});if(!saved().length)box.textContent='No saved characters yet.'}
-function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{style=b.dataset.style;document.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('active',x===b));read()});
-document.querySelectorAll('[data-ratio]').forEach(b=>b.onclick=()=>{ratio=b.dataset.ratio;$('preview').classList.toggle('landscape',ratio==='landscape');$('ratioLabel').textContent=ratio==='portrait'?'9:16 · Portrait':'16:9 · Landscape';document.querySelectorAll('[data-ratio]').forEach(x=>x.classList.toggle('active',x===b));resize()});
-['name','bodyType','skin','hair','shirt','pants','shoes','eyes','hairStyle','expression','accessory'].forEach(id=>$(id).addEventListener('input',read));
-$('idle').onclick=()=>motion='idle';$('walk').onclick=()=>motion='walk';$('dance').onclick=()=>motion='dance';$('reset').onclick=()=>{theta=.48;phi=1.17;distance=8.2;cameraUpdate()};
-$('save').onclick=()=>{read();let a=saved(),i=a.findIndex(x=>x.name.toLowerCase()===v.name.toLowerCase());if(i>=0)a[i]=v;else a.push(v);localStorage.setItem('mss_characters',JSON.stringify(a));renderSaved();$('saveStatus').textContent='Saved on this device.'};
-$('export').onclick=()=>{read();download(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}),v.name+'.json')};
-$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{apply(JSON.parse(await f.text()))}catch{alert('Could not read that character JSON')}e.target.value=''};
-$('record').onclick=()=>{let canvas=renderer.domElement;if(!canvas.captureStream||!window.MediaRecorder){$('recordStatus').textContent='Recording is not supported by this browser.';return}let stream=canvas.captureStream(30);let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';try{recorder=new MediaRecorder(stream,{mimeType:mime})}catch{$('recordStatus').textContent='Unable to start recording on this device.';return}chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{download(new Blob(chunks,{type:recorder.mimeType}), 'my-character-preview.webm');$('recordStatus').textContent='Video saved to Downloads.';stream.getTracks().forEach(t=>t.stop());$('record').disabled=false;$('stop').disabled=true};recorder.start();$('recordStatus').textContent='Recording for up to 8 seconds…';$('record').disabled=true;$('stop').disabled=false;timer=setTimeout(()=>recorder?.state==='recording'&&recorder.stop(),8000)};
-$('stop').onclick=()=>{clearTimeout(timer);if(recorder?.state==='recording')recorder.stop()};
-init();apply(defaults);renderSaved();
-</script></body></html>
+function setCamera(){const shot=$('cameraShot').value;distance=+$('zoom').value||8;let targetY=1.5;if(shot==='close'){distance=5.2;targetY=2.3}else if(shot==='wide'){distance=13;targetY=1.4}else if(shot==='low'){phi=1.35;targetY=1.7}else if(shot==='high'){phi=.7;targetY=1.3}else if(shot==='over'){theta=.85;distance=7.2}camera.userData.targetY=targetY;cameraUpdate()}
+function cameraUpdate(){const shotY=camera.userData.targetY??1.5;camera.position.set(distance*Math.sin(phi)*Math.sin(theta),distance*Math.cos(phi)+shotY,distance*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,shotY,0)}
+function applyLights(){const mood=$('lighting').value,intensity=(+$('lightIntensity').value||100)/100;
+ let colors={cinema:['#fff0d8','#9eb9e5'],warm:['#ffd29b','#d58b5e'],cool:['#9cbcff','#647cb8'],bright:['#ffffff','#dce8f5'],dramatic:['#ffe0b1','#27395f']}[mood];
+ lights.ambient.color.set(colors[1]);lights.ambient.intensity=1.05*intensity;lights.key.color.set(colors[0]);lights.key.intensity=2.1*intensity;lights.fill.intensity=.85*intensity;
+ lights.key.position.set(mood==='dramatic'?-5:4,7,5);scene.fog.density=0;
+ const f=+$('fogAmount').value/100;scene.fog=new THREE.Fog(scene.background,Math.max(5,28-f*18),Math.max(12,55-f*35));
+ $('lightValue').textContent=Math.round(intensity*100)+'%';$('fogValue').textContent=f<.2?'Low':f<.6?'Medium':'High';
+}
+function resize(){if(!renderer)return;const r=$('preview').getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(avatar){let sw=motion==='walk'?Math.sin(t*7)*.65:motion==='run'?Math.sin(t*12)*.9:motion==='dance'?Math.sin(t*6)*.85:0;parts.ll.rotation.x=sw;parts.rl.rotation.x=-sw;parts.la.rotation.x=-sw*.8+(motion==='dance'?-1.15:motion==='talk'?-.35:0);parts.ra.rotation.x=sw*.8+(motion==='dance'?-1.15:motion==='talk'?.35:0);avatar.position.y=.05+(motion==='dance'?Math.abs(Math.sin(t*6))*.15:motion==='idle'?Math.sin(t*2)*.025:0);parts.head.rotation.y=Math.sin(t*1.2)*.06}
+ if(cameraMove==='orbit'){theta+=.0018;cameraUpdate()}else if(cameraMove==='push'){distance=Math.max(5.2,distance-.001);cameraUpdate()}else if(cameraMove==='float'){camera.position.y+=Math.sin(t*.6)*.0008;camera.lookAt(0,camera.userData.targetY??1.5,0)}
+ renderer.render(scene,camera)}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2500)}
+function getProject(){return {version:2,title:$('storyTitle').value,script:$('script').value,character:{...v},environment:env,ratio,weather:$('weather').value,timeOfDay:$('timeOfDay').value,lighting:$('lighting').value,lightIntensity:$('lightIntensity').value,fogAmount:$('fogAmount').value,cameraShot:$('cameraShot').value,cameraMove:$('cameraMove').value,shots}}
+function applyProject(p){if(p.character){v={...defaults,...p.character};Object.keys(v).forEach(k=>{const el=$(k==='name'?'charName':k);if(el&&k!=='style')el.value=v[k]});document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('active',b.dataset.style===v.style));buildAvatar()}
+ if(p.title)$('storyTitle').value=p.title;if(p.script!==undefined)$('script').value=p.script;
+ for(const [k,id] of [['environment','environment'],['weather','weather'],['timeOfDay','timeOfDay'],['lighting','lighting'],['lightIntensity','lightIntensity'],['fogAmount','fogAmount'],['cameraShot','cameraShot'],['cameraMove','cameraMove']])if(p[k]!==undefined)$(id).value=p[k];
+ if(p.environment)env=p.environment;if(p.ratio){ratio=p.ratio;setRatio(ratio)}if(Array.isArray(p.shots))shots=p.shots;
+ makeWorld();applyLights();setCamera();renderShots()}
+function setRatio(r){ratio=r;$('preview').classList.toggle('landscape',r==='landscape');$('ratioLabel').textContent=r==='portrait'?'9:16 · SHORTS':'16:9 · LANDSCAPE';resize()}
+function renderShots(){const el=$('shots');el.innerHTML='';shots.forEach((s,i)=>{const d=document.createElement('div');d.className='shot';const span=document.createElement('span');span.textContent=(i+1)+'. '+s.note;const b=document.createElement('button');b.textContent='×';b.onclick=()=>{shots.splice(i,1);renderShots()};d.append(span,b);el.append(d)});if(!shots.length)el.textContent='No shots added yet.'}
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color('#c6a28a');camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.userData.targetY=1.5;
+ renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;$('preview').appendChild(renderer.domElement);
+ lights.ambient=new THREE.HemisphereLight('#fff2df','#596274',1.05);scene.add(lights.ambient);lights.key=new THREE.DirectionalLight('#fff0d8',2.1);lights.key.position.set(4,7,5);scene.add(lights.key);lights.fill=new THREE.DirectionalLight('#9eb9e5',.85);lights.fill.position.set(-4,3,-4);scene.add(lights.fill);
+ clock=new THREE.Clock();makeWorld();buildAvatar();setCamera();applyLights();resize();new ResizeObserver(resize).observe($('preview'));
+ const el=renderer.domElement;let drag=false,lx=0,ly=0,pinch=0;
+ el.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lx)*.008;phi=Math.max(.28,Math.min(1.48,phi+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY;cameraUpdate()});
+ el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
+ el.addEventListener('wheel',e=>{distance=Math.max(4.5,Math.min(17,distance+e.deltaY*.008));$('zoom').value=distance;cameraUpdate()},{passive:true});
+ animate();
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));setTimeout(resize,50)});
+document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{v.style=b.dataset.style;document.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('active',x===b));buildAvatar();$('styleChip').textContent=v.style==='blocky'?'BLOCKY 3D':'CINEMATIC 3D'});
+['charName','bodyType','skin','hair','shirt','pants','shoes','eyes','hairStyle','expression','accessory'].forEach(id=>$(id).addEventListener('input',()=>{const k=id==='charName'?'name':id;v[k]=$(id).value;buildAvatar()}));
+document.querySelectorAll('[data-motion]').forEach(b=>b.onclick=()=>{motion=b.dataset.motion;$('motionLabel').textContent=motion.toUpperCase()});
+document.querySelectorAll('[data-ratio]').forEach(b=>b.onclick=()=>setRatio(b.dataset.ratio));
+$('buildWorld').onclick=()=>{env=$('environment').value;makeWorld();applyLights()};$('environment').onchange=()=>{env=$('environment').value;makeWorld()};
+$('randomWorld').onclick=()=>{const opts=['town','school','bedroom','park','studio','street'];env=opts[Math.floor(Math.random()*opts.length)];$('environment').value=env;makeWorld()};
+$('timeOfDay').onchange=()=>{const x=$('timeOfDay').value;const c={sunset:'#c68c79',day:'#9bc5df',night:'#283753',dawn:'#e3b5a0'}[x];scene.background=new THREE.Color(c);makeWorld();scene.background=new THREE.Color(c);applyLights()};
+$('weather').onchange=()=>{makeWorld();applyLights()};$('worldScale').oninput=()=>{};
+$('applyCamera').onclick=()=>{cameraMove=$('cameraMove').value;setCamera();applyLights()};
+$('lightIntensity').oninput=applyLights;$('fogAmount').oninput=applyLights;$('lighting').onchange=applyLights;
+$('cameraShot').onchange=setCamera;$('zoom').oninput=()=>{distance=+$('zoom').value;cameraUpdate()};
+$('resetCamera').onclick=()=>{theta=.48;phi=1.18;$('zoom').value=8;distance=8;cameraMove='still';$('cameraMove').value='still';setCamera()};
+$('rebuild').onclick=()=>{makeWorld();buildAvatar();applyLights();setCamera()};
+$('saveCharacter').onclick=()=>{const a=JSON.parse(localStorage.getItem('mss_v2_chars')||'[]');const i=a.findIndex(x=>x.name===v.name);if(i>=0)a[i]={...v};else a.push({...v});localStorage.setItem('mss_v2_chars',JSON.stringify(a));renderCharacters()};
+function renderCharacters(){const el=$('characterPresets');el.innerHTML='';const a=JSON.parse(localStorage.getItem('mss_v2_chars')||'[]');a.forEach(c=>{const b=document.createElement('button');b.className='pill';b.textContent=c.name;b.onclick=()=>{v={...defaults,...c};$('charName').value=v.name;['bodyType','skin','hair','shirt','pants','shoes','eyes','hairStyle','expression','accessory'].forEach(k=>$(k).value=v[k]);buildAvatar()};el.append(b)})}
+$('addShot').onclick=()=>{shots.push({note:$('shotNote').value.trim()||'New scene',environment:env,character:{...v},camera:$('cameraShot').value,lighting:$('lighting').value,motion});$('shotNote').value='';renderShots();$('shotStatus').textContent='Shot added to your local storyboard.'};
+$('playShots').onclick=()=>{if(!shots.length){$('shotStatus').textContent='Add at least one shot first.';return}let i=0;const next=()=>{const s=shots[i];if(!s)return;env=s.environment;$('environment').value=env;makeWorld();v={...defaults,...s.character};$('charName').value=v.name;buildAvatar();$('cameraShot').value=s.camera;setCamera();$('lighting').value=s.lighting;applyLights();motion=s.motion;$('shotStatus').textContent='Previewing shot '+(i+1)+' of '+shots.length+': '+s.note;i++;if(i<shots.length)setTimeout(next,2500)};next()};
+$('saveProject').onclick=()=>{localStorage.setItem('mss_v2_project',JSON.stringify(getProject()));$('projectStatus').textContent='Project saved in this browser on this phone.'};
+$('exportProject').onclick=()=>download(new Blob([JSON.stringify(getProject(),null,2)],{type:'application/json'}),'my-story-studio-project.json');
+$('importProject').onclick=()=>$('projectFile').click();
+$('projectFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applyProject(JSON.parse(await f.text()));$('projectStatus').textContent='Project imported.'}catch{$('projectStatus').textContent='Could not read that project file.'}e.target.value=''};
+function startVideo(){if(!renderer.domElement.captureStream||!window.MediaRecorder){$('recordStatus').textContent='This browser does not support canvas video recording. Try current Chrome.';return}
+ const stream=renderer.domElement.captureStream(30);let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';try{recorder=new MediaRecorder(stream,{mimeType:mime})}catch{$('recordStatus').textContent='Could not start recording on this phone.';return}
+ recChunks=[];recorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};recorder.onstop=()=>{download(new Blob(recChunks,{type:recorder.mimeType}),'my-story-studio-preview.webm');stream.getTracks().forEach(t=>t.stop());$('recordStatus').textContent='Preview saved to your Downloads as WebM.';$('recordBtn').disabled=false;$('stopBtn').disabled=true;$('progress').style.width='100%'};
+ recorder.start();$('recordBtn').disabled=true;$('stopBtn').disabled=false;$('recordStatus').textContent='Recording… keep this page open.';let start=Date.now();recordTimer=setInterval(()=>{const p=Math.min(100,(Date.now()-start)/12000*100);$('progress').style.width=p+'%';if(p>=100){clearInterval(recordTimer);if(recorder?.state==='recording')recorder.stop()}},150)}
+$('recordBtn').onclick=startVideo;$('exportShot').onclick=startVideo;$('stopBtn').onclick=()=>{clearInterval(recordTimer);if(recorder?.state==='recording')recorder.stop()};
+$('voiceRecord').onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});voiceChunks=[];voiceRecorder=new MediaRecorder(stream);voiceRecorder.ondataavailable=e=>{if(e.data.size)voiceChunks.push(e.data)};voiceRecorder.onstop=()=>{download(new Blob(voiceChunks,{type:voiceRecorder.mimeType||'audio/webm'}),'story-voice-line.webm');stream.getTracks().forEach(t=>t.stop());$('voiceStatus').textContent='Voice line saved to Downloads.';$('voiceRecord').disabled=false;$('voiceStop').disabled=true};voiceRecorder.start();$('voiceRecord').disabled=true;$('voiceStop').disabled=false;$('voiceStatus').textContent='Recording voice…'}catch{$('voiceStatus').textContent='Microphone permission was not granted or recording is unsupported.'}};
+$('voiceStop').onclick=()=>{if(voiceRecorder?.state==='recording')voiceRecorder.stop()};
+init();renderCharacters();renderShots();
+</script>
+</body></html>
