@@ -110,7 +110,7 @@ function tree(x,z,s=1){const g=group(scene,x,0,z);box(g,.22,1*s,.22,mat('#6c4a35
 function bench(x,z){const g=group(scene,x,0,z);box(g,1,.12,.35,mat('#8a6246'),0,.55,0);box(g,1,.45,.1,mat('#8a6246'),0,.82,-.12);for(const x1 of [-.38,.38])box(g,.09,.5,.09,mat('#49414a'),x1,.28,0);addWorld(g)}
 function makeWorld(){
  clearWorld();const scale=+$('worldScale').value||1;const floorColors={town:'#9b8b82',school:'#a4a9a0',bedroom:'#7e6e75',park:'#63876a',studio:'#9aa6b2',street:'#444653'};
- const floor=add(new THREE.PlaneGeometry(70,70),mat(floorColors[env]||'#9b8b82'));floor.rotation.x=-Math.PI/2;floor.position.y=-.06;addWorld(floor);
+ const floor=add(new THREE.PlaneGeometry(70,70),mat(floorColors[env]||'#9b8b82'),scene);floor.rotation.x=-Math.PI/2;floor.position.y=-.06;addWorld(floor);
  const road=box(scene,5,0.025,48,mat(env==='street'?'#343641':'#77736e'),0,-.035,-3);addWorld(road);
  if(env==='town'){building(-5,-5,3,4,3,'#d4a27c','#754c58');building(5,-6,3.3,5,3,'#8eaaa5','#554b63');building(-5,5,3.4,3.3,3,'#d8c59d','#6d5360');building(5,5,3.2,4.2,3,'#a7a0c1','#514b67');for(let x=-8;x<=8;x+=4)tree(x,0,.8)}
  if(env==='school'){building(-5,-5,7,4.3,2.8,'#d5c6a5','#8d5949');for(let x=-5;x<=5;x+=2)tree(x,4,.8);for(let x=-3;x<=3;x+=2)bench(x,1)}
