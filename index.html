@@ -7,11 +7,11 @@
 <title>My Story Studio — Cinematic Edition V2</title>
 <style>
 :root{--bg:#10121a;--panel:#1a1d28;--line:#343a49;--txt:#f6f2eb;--muted:#aeb3c0;--gold:#d8c095;--gold2:#ad8b58;--green:#b9d8ae}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#353044,#10121a 58%);color:var(--txt);font:14px system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;overflow-y:auto}body{min-height:100vh;overflow-y:auto;overscroll-behavior-y:contain;margin:0;background:radial-gradient(ellipse at 50% -15%,#353044,#10121a 58%);color:var(--txt);font:14px system-ui,-apple-system,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:13px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}.brand{display:flex;align-items:center;gap:10px}.mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#f1e1bd,#a98550);color:#17151a;display:grid;place-items:center;font: bold 23px Georgia}.brand h1{font:700 20px Georgia;margin:0}.brand small{font-size:9px;letter-spacing:1.5px;color:var(--muted)}.tag{border:1px solid #59624f;color:var(--green);border-radius:22px;padding:7px 9px;font-size:10px;white-space:nowrap}
 .hero,.panel{border:1px solid var(--line);border-radius:16px;background:#1a1d28ed;padding:14px;margin-bottom:12px}.hero{background:linear-gradient(120deg,#2b2839,#1c202c 68%,#29283a)}.eyebrow{color:var(--gold);font-size:9px;letter-spacing:2px;font-weight:800}.hero h2{font:700 clamp(24px,5vw,34px) Georgia;margin:7px 0}.muted{color:var(--muted);font-size:11px;line-height:1.5}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tab,.pill{border:1px solid #42495a;background:#151923;color:#ddd;border-radius:24px;padding:8px 12px;font-size:11px;white-space:nowrap}.tab.active,.pill.active{border-color:var(--gold2);color:var(--gold);background:#292538}
-.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px;align-items:start}.preview{position:relative;aspect-ratio:9/16;max-height:650px;min-height:320px;border-radius:13px;overflow:hidden;border:1px solid #485064;background:#91a8b8;touch-action:none}.preview.landscape{aspect-ratio:16/9;min-height:220px;max-height:520px}.preview canvas{width:100%;height:100%;display:block}.overlay{position:absolute;z-index:2;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;pointer-events:none}.chip{background:#10131bdc;border:1px solid #ffffff25;border-radius:8px;padding:6px 8px;font-size:10px}.preview-bottom{position:absolute;bottom:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}.preview-bottom .chip{font-size:9px}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px;align-items:start}.preview{position:relative;aspect-ratio:9/16;max-height:650px;min-height:320px;border-radius:13px;overflow:hidden;border:1px solid #485064;background:#91a8b8;touch-action:pan-y pinch-zoom}.preview.landscape{aspect-ratio:16/9;min-height:220px;max-height:520px}.preview canvas{width:100%;height:100%;display:block}.preview-error{display:grid;place-items:center;min-height:320px;padding:22px;text-align:center;color:#171923;background:#d9dce0;font-weight:700;line-height:1.5}.overlay{position:absolute;z-index:2;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;pointer-events:none}.chip{background:#10131bdc;border:1px solid #ffffff25;border-radius:8px;padding:6px 8px;font-size:10px}.preview-bottom{position:absolute;bottom:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}.preview-bottom .chip{font-size:9px}
 h3{margin:0 0 5px;font-size:14px}.field{margin:10px 0}.field label{display:block;font-size:10px;color:#d9dbe2;margin-bottom:5px;font-weight:700}.field input[type=text],.field input[type=number],.field select,.field textarea{width:100%;background:#11141d;color:#fff;border:1px solid #3b4252;border-radius:9px;padding:9px}.field textarea{min-height:82px;resize:vertical}.field input[type=color]{width:100%;height:37px;background:#11141d;border:1px solid #3b4252;border-radius:9px;padding:3px}.field input[type=range]{width:100%;accent-color:#c9ac78}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:750;font-size:11px;background:linear-gradient(135deg,#ead9b5,#b28f5d);color:#17151a}.btn.secondary{background:#2a3040;border:1px solid #41495b;color:#eee}.btn.ghost{background:#151923;border:1px solid #41495b;color:#ddd}.btn:disabled{opacity:.45}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.wide{width:100%}.status{font-size:10px;color:var(--gold);min-height:15px;margin-top:7px}.section{display:none}.section.active{display:block}.smallnote{font-size:9px;color:#969cac;line-height:1.45}.saved,.shotlist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.saved button,.shot{background:#151923;border:1px solid #42495a;color:#eee;border-radius:8px;padding:7px 9px;font-size:10px}.shot{display:flex;align-items:center;gap:6px}.shot button{border:0;background:transparent;color:#e6c99b}.meter{height:6px;border-radius:8px;background:#303646;overflow:hidden}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b08d59,#e8d6b1)}
 @media(max-width:760px){.main{grid-template-columns:1fr}.app{padding:10px}.panel{padding:12px}.preview{max-height:580px}.hero{padding:14px}}
 </style>
@@ -85,7 +85,17 @@ h3{margin:0 0 5px;font-size:14px}.field{margin:10px 0}.field label{display:block
 <p class="smallnote" style="text-align:center;margin:14px">MY STORY STUDIO · CINEMATIC EDITION V2 · Built for local browser use</p>
 </main>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE = await (async()=>{
+  try { return await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
+  catch (firstError) {
+    try { return await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }
+    catch (secondError) {
+      const preview = document.getElementById('preview');
+      if (preview) preview.innerHTML = '<div class="preview-error">3D library could not load. Check your internet connection, then refresh this page.</div>';
+      throw secondError;
+    }
+  }
+})();
 const $=id=>document.getElementById(id);
 const defaults={name:'Mika',style:'blocky',bodyType:'classic',skin:'#e8b58e',hair:'#7045a1',shirt:'#35a8a0',pants:'#343b73',shoes:'#f1eee8',eyes:'#292638',hairStyle:'long',expression:'happy',accessory:'none'};
 let v={...defaults},motion='idle',env='town',ratio='portrait',scene,camera,renderer,clock,avatar,parts={},world=[],lights={},recorder=null,recChunks=[],recordTimer=null,voiceRecorder=null,voiceChunks=[],theta=.48,phi=1.18,distance=8,shots=[],cameraMove='still',projectName='A Very Unexpected Day';
@@ -203,6 +213,11 @@ function startVideo(){if(!renderer.domElement.captureStream||!window.MediaRecord
 $('recordBtn').onclick=startVideo;$('exportShot').onclick=startVideo;$('stopBtn').onclick=()=>{clearInterval(recordTimer);if(recorder?.state==='recording')recorder.stop()};
 $('voiceRecord').onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});voiceChunks=[];voiceRecorder=new MediaRecorder(stream);voiceRecorder.ondataavailable=e=>{if(e.data.size)voiceChunks.push(e.data)};voiceRecorder.onstop=()=>{download(new Blob(voiceChunks,{type:voiceRecorder.mimeType||'audio/webm'}),'story-voice-line.webm');stream.getTracks().forEach(t=>t.stop());$('voiceStatus').textContent='Voice line saved to Downloads.';$('voiceRecord').disabled=false;$('voiceStop').disabled=true};voiceRecorder.start();$('voiceRecord').disabled=true;$('voiceStop').disabled=false;$('voiceStatus').textContent='Recording voice…'}catch{$('voiceStatus').textContent='Microphone permission was not granted or recording is unsupported.'}};
 $('voiceStop').onclick=()=>{if(voiceRecorder?.state==='recording')voiceRecorder.stop()};
-init();renderCharacters();renderShots();
+try { init(); renderCharacters(); renderShots(); }
+catch (error) {
+  const preview = $('preview');
+  if (preview) preview.innerHTML = '<div class="preview-error">The 3D preview could not start on this browser. Please refresh Chrome and check that hardware acceleration / WebGL is available.</div>';
+  console.error('My Story Studio V2 startup error:', error);
+}
 </script>
 </body></html>
