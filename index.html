@@ -18,7 +18,7 @@ h3{margin:0 0 5px;font-size:14px}.field{margin:10px 0}.field label{display:block
 </head>
 <body>
 <main class="app">
-<header><div class="brand"><div class="mark">S</div><div><h1>My Story Studio</h1><small>CINEMATIC EDITION · V2</small></div></div><span class="tag">● FREE WORKFLOW</span></header>
+<header><div class="brand"><div class="mark">S</div><div><h1>My Story Studio</h1><small>CINEMATIC EDITION · V3</small></div></div><span class="tag">● FREE WORKFLOW</span></header>
 <section class="hero"><div class="eyebrow">YOUR PERSONAL 3D FILMMAKING WORKSPACE</div><h2>Make a world. Direct a story.</h2><p class="muted">Build original 3D scenes, style your character, direct the camera and lighting, arrange story shots, then record a preview. Choose blocky game-inspired or cinematic cartoon styling.</p></section>
 <nav class="tabs">
 <button class="tab active" data-tab="world">World</button><button class="tab" data-tab="character">Character</button><button class="tab" data-tab="camera">Camera & Light</button><button class="tab" data-tab="story">Story & Shots</button><button class="tab" data-tab="export">Save & Export</button>
@@ -33,6 +33,7 @@ h3{margin:0 0 5px;font-size:14px}.field{margin:10px 0}.field label{display:block
 <div class="meter" style="margin-top:8px"><span id="progress"></span></div><div class="status" id="recordStatus">Preview recording depends on Android browser support. Keep this page open.</div>
 </div>
 <div class="panel"><h3>Quick production controls</h3><div class="grid2"><button class="btn secondary" id="resetCamera">Reset camera</button><button class="btn secondary" id="rebuild">Refresh scene</button><button class="btn ghost" data-ratio="portrait">Vertical 9:16</button><button class="btn ghost" data-ratio="landscape">Horizontal 16:9</button></div></div>
+<div class="panel"><h3>06 · Movement Director</h3><p class="muted">Move your character through the set instead of animating in place. Choose a direction, pace and travel distance.</p><div class="grid2"><div class="field"><label>TRAVEL DIRECTION</label><select id="moveDirection"><option value="forward">Forward</option><option value="backward">Backward</option><option value="left">Left</option><option value="right">Right</option></select></div><div class="field"><label>MOVEMENT PACE</label><select id="movePace"><option value="walk">Walk</option><option value="run">Run</option></select></div></div><div class="field"><label>TRAVEL DISTANCE</label><input id="moveDistance" type="range" min="1" max="10" step="0.5" value="4"></div><div class="field"><label><input id="followCharacter" type="checkbox"> Keep camera following the character</label></div><div class="actions"><button class="btn" id="startMove">Move character</button><button class="btn secondary" id="stopMove">Stop movement</button><button class="btn ghost" id="resetPosition">Return to starting position</button></div><div class="status" id="moveStatus">Character is ready.</div></div>
 </section>
 <section>
 <div class="panel section active" id="tab-world">
@@ -82,7 +83,7 @@ h3{margin:0 0 5px;font-size:14px}.field{margin:10px 0}.field label{display:block
 </div>
 </section>
 </div>
-<p class="smallnote" style="text-align:center;margin:14px">MY STORY STUDIO · CINEMATIC EDITION V2 · Built for local browser use</p>
+<p class="smallnote" style="text-align:center;margin:14px">MY STORY STUDIO · CINEMATIC EDITION V3 · Built for local browser use</p>
 </main>
 <script type="module">
 const THREE = await (async()=>{
@@ -99,6 +100,7 @@ const THREE = await (async()=>{
 const $=id=>document.getElementById(id);
 const defaults={name:'Mika',style:'blocky',bodyType:'classic',skin:'#e8b58e',hair:'#7045a1',shirt:'#35a8a0',pants:'#343b73',shoes:'#f1eee8',eyes:'#292638',hairStyle:'long',expression:'happy',accessory:'none'};
 let v={...defaults},motion='idle',env='town',ratio='portrait',scene,camera,renderer,clock,avatar,parts={},world=[],lights={},recorder=null,recChunks=[],recordTimer=null,voiceRecorder=null,voiceChunks=[],theta=.48,phi=1.18,distance=8,shots=[],cameraMove='still',projectName='A Very Unexpected Day';
+const travel={active:false,elapsed:0,duration:1,distance:4,dx:0,dz:-1,origin:{x:0,z:0}};
 const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 function add(geo,m,p,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);p.add(o);return o}
 function box(p,w,h,d,m,x,y,z){return add(new THREE.BoxGeometry(w,h,d),m,p,x,y,z)}
@@ -135,7 +137,7 @@ function buildAvatar(){
  add(new THREE.SphereGeometry(.09,12,10),skin,head,-hs*.53,0,0);add(new THREE.SphereGeometry(.09,12,10),skin,head,hs*.53,0,0);
  const fz=hs*.45,eyeY=.1;
  for(const x of [-.19,.19]){add(new THREE.SphereGeometry(.055,12,10),eye,head,x,eyeY,fz);add(new THREE.SphereGeometry(.018,8,8),mat('#fff'),head,x+.018,eyeY+.02,fz+.04)}
- const mouth=box(head,.19,.035,.025,dark,0,-.17,fz+.02);if(v.expression==='happy')mouth.scale.y=2;if(v.expression==='surprised')mouth.scale.set(.65,3,1);if(v.expression==='neutral')mouth.scale.y=.65;
+ const mouth=box(head,.19,.035,.025,dark,0,-.17,fz+.02);parts.mouth=mouth;if(v.expression==='happy')mouth.scale.y=2;if(v.expression==='surprised')mouth.scale.set(.65,3,1);if(v.expression==='neutral')mouth.scale.y=.65;
  if(v.expression==='wink')head.children.find((o,i)=>i>0&&o.geometry?.type==='SphereGeometry')?.scale.set(.01,.01,.01);
  if(v.hairStyle!=='none'){add(new THREE.SphereGeometry(hs*.55,16,12,0,Math.PI*2,0,Math.PI*.53),hair,head,0,hs*.2,0);
   if(v.hairStyle==='long'){box(head,.22,hs,.23,hair,-hs*.43,-.1,-.02);box(head,.22,hs,.23,hair,hs*.43,-.1,-.02);box(head,hs,.16,.2,hair,0,hs*.43,.15)}
@@ -151,7 +153,7 @@ function buildAvatar(){
  root.position.y=.05;
 }
 function setCamera(){const shot=$('cameraShot').value;distance=+$('zoom').value||8;let targetY=1.5;if(shot==='close'){distance=5.2;targetY=2.3}else if(shot==='wide'){distance=13;targetY=1.4}else if(shot==='low'){phi=1.35;targetY=1.7}else if(shot==='high'){phi=.7;targetY=1.3}else if(shot==='over'){theta=.85;distance=7.2}camera.userData.targetY=targetY;cameraUpdate()}
-function cameraUpdate(){const shotY=camera.userData.targetY??1.5;camera.position.set(distance*Math.sin(phi)*Math.sin(theta),distance*Math.cos(phi)+shotY,distance*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,shotY,0)}
+function cameraUpdate(){const shotY=camera.userData.targetY??1.5;const follow=$('followCharacter')?.checked&&avatar;const tx=follow?avatar.position.x:0,tz=follow?avatar.position.z:0;camera.position.set(tx+distance*Math.sin(phi)*Math.sin(theta),distance*Math.cos(phi)+shotY,tz+distance*Math.sin(phi)*Math.cos(theta));camera.lookAt(tx,shotY,tz)}
 function applyLights(){const mood=$('lighting').value,intensity=(+$('lightIntensity').value||100)/100;
  let colors={cinema:['#fff0d8','#9eb9e5'],warm:['#ffd29b','#d58b5e'],cool:['#9cbcff','#647cb8'],bright:['#ffffff','#dce8f5'],dramatic:['#ffe0b1','#27395f']}[mood];
  lights.ambient.color.set(colors[1]);lights.ambient.intensity=1.05*intensity;lights.key.color.set(colors[0]);lights.key.intensity=2.1*intensity;lights.fill.intensity=.85*intensity;
@@ -160,16 +162,32 @@ function applyLights(){const mood=$('lighting').value,intensity=(+$('lightIntens
  $('lightValue').textContent=Math.round(intensity*100)+'%';$('fogValue').textContent=f<.2?'Low':f<.6?'Medium':'High';
 }
 function resize(){if(!renderer)return;const r=$('preview').getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(avatar){let sw=motion==='walk'?Math.sin(t*7)*.65:motion==='run'?Math.sin(t*12)*.9:motion==='dance'?Math.sin(t*6)*.85:0;parts.ll.rotation.x=sw;parts.rl.rotation.x=-sw;parts.la.rotation.x=-sw*.8+(motion==='dance'?-1.15:motion==='talk'?-.35:0);parts.ra.rotation.x=sw*.8+(motion==='dance'?-1.15:motion==='talk'?.35:0);avatar.position.y=.05+(motion==='dance'?Math.abs(Math.sin(t*6))*.15:motion==='idle'?Math.sin(t*2)*.025:0);parts.head.rotation.y=Math.sin(t*1.2)*.06}
- if(cameraMove==='orbit'){theta+=.0018;cameraUpdate()}else if(cameraMove==='push'){distance=Math.max(5.2,distance-.001);cameraUpdate()}else if(cameraMove==='float'){camera.position.y+=Math.sin(t*.6)*.0008;camera.lookAt(0,camera.userData.targetY??1.5,0)}
- renderer.render(scene,camera)}
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(travel.active&&avatar){
+  travel.elapsed+=dt;const q=Math.min(1,travel.elapsed/travel.duration),eased=q*q*(3-2*q),d=travel.distance*eased;
+  avatar.position.x=travel.origin.x+travel.dx*d;avatar.position.z=travel.origin.z+travel.dz*d;
+  if($('followCharacter').checked)cameraUpdate();
+  if(q>=1){travel.active=false;$('moveStatus').textContent='Movement complete.';motion='idle';$('motionLabel').textContent='IDLE';scheduleAutoSave()}
+ }
+ if(avatar){
+  let sw=motion==='walk'?Math.sin(t*7)*.65:motion==='run'?Math.sin(t*12)*.9:motion==='dance'?Math.sin(t*6)*.85:0;
+  parts.ll.rotation.x=sw;parts.rl.rotation.x=-sw;parts.la.rotation.x=-sw*.8+(motion==='dance'?-1.15:motion==='talk'?-.35:0);parts.ra.rotation.x=sw*.8+(motion==='dance'?-1.15:motion==='talk'?.35:0);
+  avatar.position.y=.05+(motion==='dance'?Math.abs(Math.sin(t*6))*.15:motion==='idle'?Math.sin(t*2)*.025:0);parts.head.rotation.y=Math.sin(t*1.2)*.06;
+  if(parts.mouth){const talking=motion==='talk';parts.mouth.scale.y=talking?(1.2+Math.abs(Math.sin(t*11))*4.2):(v.expression==='happy'?2:1);parts.mouth.scale.x=talking?1.05:1}
+ }
+ if(cameraMove==='orbit'){theta+=.0018;cameraUpdate()}else if(cameraMove==='push'){distance=Math.max(5.2,distance-.001);cameraUpdate()}else if(cameraMove==='float'){camera.position.y+=Math.sin(t*.6)*.0008;const f=$('followCharacter').checked&&avatar;camera.lookAt(f?avatar.position.x:0,camera.userData.targetY??1.5,f?avatar.position.z:0)}
+ renderer.render(scene,camera)
+}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2500)}
-function getProject(){return {version:2,title:$('storyTitle').value,script:$('script').value,character:{...v},environment:env,ratio,weather:$('weather').value,timeOfDay:$('timeOfDay').value,lighting:$('lighting').value,lightIntensity:$('lightIntensity').value,fogAmount:$('fogAmount').value,cameraShot:$('cameraShot').value,cameraMove:$('cameraMove').value,worldScale:$('worldScale').value,motion,distance,shots}}
+function getProject(){return {version:3,title:$('storyTitle').value,script:$('script').value,character:{...v},environment:env,ratio,weather:$('weather').value,timeOfDay:$('timeOfDay').value,lighting:$('lighting').value,lightIntensity:$('lightIntensity').value,fogAmount:$('fogAmount').value,cameraShot:$('cameraShot').value,cameraMove:$('cameraMove').value,worldScale:$('worldScale').value,motion,distance,shots,travel:{direction:$('moveDirection').value,pace:$('movePace').value,distance:$('moveDistance').value,follow:$('followCharacter').checked,position:avatar?{x:avatar.position.x,z:avatar.position.z}:null}}}
 function applyProject(p){if(p.character){v={...defaults,...p.character};Object.keys(v).forEach(k=>{const el=$(k==='name'?'charName':k);if(el&&k!=='style')el.value=v[k]});document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('active',b.dataset.style===v.style));buildAvatar()}
  if(p.title)$('storyTitle').value=p.title;if(p.script!==undefined)$('script').value=p.script;
  for(const [k,id] of [['environment','environment'],['weather','weather'],['timeOfDay','timeOfDay'],['lighting','lighting'],['lightIntensity','lightIntensity'],['fogAmount','fogAmount'],['cameraShot','cameraShot'],['cameraMove','cameraMove']])if(p[k]!==undefined)$(id).value=p[k];
  if(p.environment){env=p.environment;$('environment').value=env}if(p.ratio){ratio=p.ratio;setRatio(ratio)}if(p.worldScale!==undefined)$('worldScale').value=p.worldScale;if(p.motion)motion=p.motion;if(p.distance){distance=+p.distance;$('zoom').value=distance}if(Array.isArray(p.shots))shots=p.shots;
- makeWorld();applyLights();setCamera();renderShots();$('styleChip').textContent=v.style==='blocky'?'BLOCKY 3D':'CINEMATIC 3D'}
+ if(p.travel){$('moveDirection').value=p.travel.direction||'forward';$('movePace').value=p.travel.pace||'walk';$('moveDistance').value=p.travel.distance||4;$('followCharacter').checked=!!p.travel.follow}
+ makeWorld();buildAvatar();if(p.travel?.position&&avatar){avatar.position.x=Number(p.travel.position.x)||0;avatar.position.z=Number(p.travel.position.z)||0}applyLights();setCamera();renderShots();$('styleChip').textContent=v.style==='blocky'?'BLOCKY 3D':'CINEMATIC 3D'}
 function setRatio(r){ratio=r;$('preview').classList.toggle('landscape',r==='landscape');$('ratioLabel').textContent=r==='portrait'?'9:16 · SHORTS':'16:9 · LANDSCAPE';resize()}
 function renderShots(){const el=$('shots');el.innerHTML='';shots.forEach((s,i)=>{const d=document.createElement('div');d.className='shot';const span=document.createElement('span');span.textContent=(i+1)+'. '+s.note;const b=document.createElement('button');b.textContent='×';b.onclick=()=>{shots.splice(i,1);renderShots()};d.append(span,b);el.append(d)});if(!shots.length)el.textContent='No shots added yet.'}
 function init(){
@@ -197,7 +215,10 @@ $('applyCamera').onclick=()=>{cameraMove=$('cameraMove').value;setCamera();apply
 $('lightIntensity').oninput=applyLights;$('fogAmount').oninput=applyLights;$('lighting').onchange=applyLights;
 $('cameraShot').onchange=setCamera;$('zoom').oninput=()=>{distance=+$('zoom').value;cameraUpdate()};
 $('resetCamera').onclick=()=>{theta=.48;phi=1.18;$('zoom').value=8;distance=8;cameraMove='still';$('cameraMove').value='still';setCamera()};
-$('rebuild').onclick=()=>{makeWorld();buildAvatar();applyLights();setCamera()};
+$('rebuild').onclick=()=>{const old=avatar?{x:avatar.position.x,z:avatar.position.z}:null;makeWorld();buildAvatar();if(old){avatar.position.x=old.x;avatar.position.z=old.z}applyLights();setCamera()};
+$('startMove').onclick=()=>{if(!avatar)return;const dir=$('moveDirection').value,pace=$('movePace').value,vectors={forward:[0,-1],backward:[0,1],left:[-1,0],right:[1,0]},[dx,dz]=vectors[dir];travel.active=true;travel.elapsed=0;travel.distance=+$('moveDistance').value;travel.dx=dx;travel.dz=dz;travel.origin={x:avatar.position.x,z:avatar.position.z};travel.duration=travel.distance/(pace==='run'?4.2:2.1);motion=pace;$('motionLabel').textContent=pace.toUpperCase();$('moveStatus').textContent='Moving '+dir+'…';avatar.rotation.y=({forward:0,backward:Math.PI,left:Math.PI/2,right:-Math.PI/2})[dir];scheduleAutoSave()};
+$('stopMove').onclick=()=>{travel.active=false;motion='idle';$('motionLabel').textContent='IDLE';$('moveStatus').textContent='Movement stopped.';scheduleAutoSave()};
+$('resetPosition').onclick=()=>{travel.active=false;if(avatar){avatar.position.x=0;avatar.position.z=0;avatar.rotation.y=0}cameraUpdate();$('moveStatus').textContent='Character returned to the starting position.';scheduleAutoSave()};
 $('saveCharacter').onclick=()=>{const a=JSON.parse(localStorage.getItem('mss_v2_chars')||'[]');const i=a.findIndex(x=>x.name===v.name);if(i>=0)a[i]={...v};else a.push({...v});localStorage.setItem('mss_v2_chars',JSON.stringify(a));renderCharacters()};
 function renderCharacters(){const el=$('characterPresets');el.innerHTML='';const a=JSON.parse(localStorage.getItem('mss_v2_chars')||'[]');a.forEach(c=>{const b=document.createElement('button');b.className='pill';b.textContent=c.name;b.onclick=()=>{v={...defaults,...c};$('charName').value=v.name;['bodyType','skin','hair','shirt','pants','shoes','eyes','hairStyle','expression','accessory'].forEach(k=>$(k).value=v[k]);buildAvatar()};el.append(b)})}
 $('addShot').onclick=()=>{shots.push({note:$('shotNote').value.trim()||'New scene',environment:env,character:{...v},camera:$('cameraShot').value,lighting:$('lighting').value,motion});$('shotNote').value='';renderShots();$('shotStatus').textContent='Shot added to your local storyboard.'};
@@ -210,7 +231,7 @@ $('exportProject').onclick=()=>download(new Blob([JSON.stringify(getProject(),nu
 $('importProject').onclick=()=>$('projectFile').click();
 $('projectFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applyProject(JSON.parse(await f.text()));$('projectStatus').textContent='Project imported.'}catch{$('projectStatus').textContent='Could not read that project file.'}e.target.value=''};
 // Keep the latest edits locally and restore them automatically on the next visit.
-document.querySelectorAll('#tab-world input,#tab-world select,#tab-character input,#tab-character select,#tab-camera input,#tab-camera select,#tab-story input,#tab-story textarea').forEach(el=>{el.addEventListener('input',scheduleAutoSave);el.addEventListener('change',scheduleAutoSave)});
+document.querySelectorAll('#tab-world input,#tab-world select,#tab-character input,#tab-character select,#tab-camera input,#tab-camera select,#tab-story input,#tab-story textarea,#moveDirection,#movePace,#moveDistance,#followCharacter').forEach(el=>{el.addEventListener('input',scheduleAutoSave);el.addEventListener('change',scheduleAutoSave)});
 document.addEventListener('click',e=>{if(e.target.closest('#addShot,#saveCharacter,#randomWorld,#rebuild,#applyCamera,#resetCamera'))scheduleAutoSave()});
 function restoreSavedProject(){try{const raw=localStorage.getItem('mss_v2_project');if(!raw)return false;const saved=JSON.parse(raw);if(!saved||typeof saved!=='object')return false;applyProject(saved);$('projectStatus').textContent='Your last saved project was restored automatically.';return true}catch(error){$('projectStatus').textContent='A saved project could not be restored. You can import a project JSON backup.';console.warn('Project restore failed:',error);return false}}
 function startVideo(){if(!renderer.domElement.captureStream||!window.MediaRecorder){$('recordStatus').textContent='This browser does not support canvas video recording. Try current Chrome.';return}
